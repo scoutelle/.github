@@ -10,21 +10,21 @@ Alongside the platform, Scoutelle builds open-source agentic commerce tooling fo
 
 | Repository | Visibility | Stack | Description |
 |---|---|---|---|
-| **[`scoutelle/scoutelle-sdk`](https://github.com/scoutelle/scoutelle-sdk)** | Public (MIT) | Python 3.15+ | Isolated protocol framework for **UCP (`2026-08-25`)** and **AP2 (`v0.2`)** with MCP/REST transports, RFC 9421 signatures, and SD-JWT mandates |
+| **[`scoutelle/ucp-ap2`](https://github.com/scoutelle/ucp-ap2)** | Public (MIT) | Python 3.15+ | Isolated protocol framework for **UCP (`2026-08-25`)** and **AP2 (`v0.2`)** with MCP/REST transports, RFC 9421 signatures, and SD-JWT mandates |
 | **[`scoutelle/scoutelle`](https://github.com/scoutelle/scoutelle)** | Private | TypeScript · Go 1.27 · Python | Core monorepo containing the bilingual storefront, Go API & River workers, Better Auth service, deal intelligence agent, shared schemas, and deployment config |
 | **[`scoutelle/.github`](https://github.com/scoutelle/.github)** | Public | Markdown | Organization profile and platform architecture documentation |
 
 ---
 
-## Open-Source SDK: `scoutelle-sdk`
+## Open-Source SDK: `ucp-ap2`
 
-[`scoutelle/scoutelle-sdk`](https://github.com/scoutelle/scoutelle-sdk) is a standalone, zero-coupling Python **3.15+** framework for building UCP and AP2 clients and servers. Scoutelle's deal agent adopts `scoutelle-sdk` for UCP discovery and MCP transport, while keeping the SDK free of hardcoded stores, currencies, or storefront rules.
+[`scoutelle/ucp-ap2`](https://github.com/scoutelle/ucp-ap2) is a standalone, zero-coupling Python **3.15+** runtime for building UCP and AP2 clients and servers on top of official `ucp-sdk` Pydantic models. Scoutelle's deal agent adopts `ucp-ap2` for UCP discovery and MCP transport, while keeping the library free of hardcoded stores, currencies, or storefront rules.
 
 - **UCP `2026-08-25`:** SSRF-guarded `/.well-known/ucp` discovery (`SafeHTTPSHostPolicy` / `AllowlistHostPolicy`), version and capability negotiation, checkout state machine, **MCP (Streamable HTTP)** and **REST** transports behind a unified `UCPTransport` protocol, and **RFC 9421** HTTP Message Signatures with **RFC 9530** `Content-Digest` for requests and order webhooks.
 - **AP2 `v0.2`:** Human-Present and Human-Not-Present delegated checkout and payment mandates using **SD-JWT** (`dc+sd-jwt` / `kb+sd-jwt`, `ES256`/`ES384`/`ES512`), detached JWS merchant authorization over **RFC 8785** JCS, constraint verification, atomic payment ledger, and receipt JWTs.
 - **Hexagonal Architecture:** Dependencies point inward (`core`, `ucp`, `ap2`, `jose` never import web frameworks or adapters). Includes the `Shop` facade, a 12-step `RequestPipeline`, Starlette ASGI factories (`mcp.create_app` / `rest.create_app`), high-level async `UCPClient` with `CircuitBreaker`, exact ISO 4217 minor-unit `Money`, and reusable contract test suites.
 
-See the [`scoutelle-sdk` README](https://github.com/scoutelle/scoutelle-sdk/blob/main/README.md) for quick-start examples, module reference, and architecture diagrams.
+See the [`ucp-ap2` README](https://github.com/scoutelle/ucp-ap2/blob/main/README.md) for installation, quick-start examples, API reference, and architecture diagrams.
 
 ---
 
@@ -44,7 +44,7 @@ flowchart TB
     API <-->|Payment links and webhooks| Keepz["Keepz"]
     API -->|Payment FX| BOG["Bank of Georgia"]
     API -->|Customs FX| NBG["National Bank of Georgia"]
-    Agent["Python · LangGraph, Gemini & scoutelle-sdk"] -->|Feeds, research and catalog outbox| Postgres
+    Agent["Python · LangGraph, Gemini & ucp-ap2"] -->|Feeds, research and catalog outbox| Postgres
     Agent -->|UCP catalog discovery via MCP| Retailers["Vetted U.S. retailers"]
     Agent -->|Buyer evidence| Sources["Retailer pages and web sources"]
     Worker["Go workers · catalog, fulfillment, price alerts and checkout cleanup"] -->|Jobs and catalog outbox| Postgres
@@ -87,7 +87,7 @@ sequenceDiagram
 ```
 
 - **Live UCP (`2026-08-25`):** Catalog search (`search_catalog`), live variant/price verification (`lookup_catalog`), and checkout session creation (`create_checkout`) run over UCP after resolving each store's `/.well-known/ucp` profile. The worker falls back to a prefilled retailer cart permalink when a store refuses a session, and operators can enter the retailer order number in Telegram when manual confirmation is needed.
-- **Planned AP2 (`v0.2`):** As vetted U.S. retailers advertise AP2 in their UCP profiles, fulfillment payment will transition from manual operator checkout to signed AP2 mandates powered by `scoutelle-sdk`.
+- **Planned AP2 (`v0.2`):** As vetted U.S. retailers advertise AP2 in their UCP profiles, fulfillment payment will transition from manual operator checkout to signed AP2 mandates powered by `ucp-ap2`.
 
 ---
 
@@ -95,7 +95,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    Discover["Discover candidates via UCP (scoutelle-sdk)"] --> Dedupe["Deduplicate by product model"]
+    Discover["Discover candidates via UCP (ucp-ap2)"] --> Dedupe["Deduplicate by product model"]
     Dedupe --> Research["Gather buyer evidence and extract quoted claims with Gemini"]
     Research --> Verify["Verify quotes and assign evidence labels in code"]
     Verify --> Gate["Score discount, quality, fit and landed cost"]
@@ -121,6 +121,6 @@ The private [main repository](https://github.com/scoutelle/scoutelle) contains t
 | [`frontend/`](https://github.com/scoutelle/scoutelle/tree/main/frontend) | Bilingual (GE/EN) storefront built with React 19, Vite, TanStack Router, TanStack Query, and Tailwind CSS 4 |
 | [`backend/`](https://github.com/scoutelle/scoutelle/tree/main/backend) | Go 1.27 API (Chi + Huma v2), Redis Search catalog, Keepz checkout, River workers, and Telegram fulfillment bot |
 | [`auth/`](https://github.com/scoutelle/scoutelle/tree/main/auth) | Better Auth microservice with passwordless email OTP and session verification |
-| [`agent/`](https://github.com/scoutelle/scoutelle/tree/main/agent) | Python deal discovery, LangGraph workflows, Gemini evidence extraction, and UCP adapters built on `scoutelle-sdk` |
+| [`agent/`](https://github.com/scoutelle/scoutelle/tree/main/agent) | Python deal discovery, LangGraph workflows, Gemini evidence extraction, and UCP adapters built on `ucp-ap2` |
 | [`shared/`](https://github.com/scoutelle/scoutelle/tree/main/shared) | Shared TypeScript schemas (Zod), pricing/fee logic, and Georgian/English translations |
 | [`deploy/`](https://github.com/scoutelle/scoutelle/tree/main/deploy) | Docker Compose orchestration, Nginx reverse proxy, and Redis durability checks |
