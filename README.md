@@ -1,2 +1,2 @@
 # .github
-Bitumland organization profile, architecture overview, and platform documentation
+Scoutelle organization profile, architecture overview, and platform documentation
