@@ -1,6 +1,6 @@
 # Scoutelle
 
-Curated US outlet deals for shoppers in Georgia — a retro-arcade, Georgian and English storefront ([scoutelle.com](https://scoutelle.com)) paired with multi-agent LangGraph deal intelligence. It combines exact-size discovery, live landed-cost estimates in GEL, and Keepz checkout with a Telegram-approved fulfillment pipeline. Orders ship via U.S. forwarding addresses under a cross-border mediator model with no customer returns.
+Curated US outlet deals for shoppers in Georgia — a curated Georgian and English storefront ([scoutelle.com](https://scoutelle.com)) paired with multi-agent LangGraph deal intelligence. It combines exact-size discovery, live landed-cost estimates in GEL, and Keepz checkout with a Telegram-approved fulfillment pipeline. Orders ship via U.S. forwarding addresses under a cross-border mediator model with no customer returns.
 
 ---
 
@@ -8,7 +8,7 @@ Curated US outlet deals for shoppers in Georgia — a retro-arcade, Georgian and
 
 | Repository | Visibility | Stack | Description |
 |---|---|---|---|
-| **[`scoutelle/scoutelle`](https://github.com/scoutelle/scoutelle)** | Private | Go 1.27 · React 19 · TanStack Router · Tailwind CSS 4 | Core monorepo — retro-arcade bilingual storefront, Go API (Chi + Huma v2), native identity (`/api/auth/v1`), RediSearch catalog, Keepz checkout, and River fulfillment workers |
+| **[`scoutelle/scoutelle`](https://github.com/scoutelle/scoutelle)** | Private | Go 1.27 · React 19 · TanStack Router · Tailwind CSS 4 | Core monorepo — bilingual (GE/EN) storefront, Go API (Chi + Huma v2), native identity (`/api/auth/v1`), RediSearch catalog, Keepz checkout, and River fulfillment workers |
 | **[`scoutelle/scoutelle-agent`](https://github.com/scoutelle/scoutelle-agent)** | Public | Python 3.15+ · LangGraph · Gemini API · uv | Autonomous deal intelligence service — UCP catalog discovery (`agentsku-ucp`), buyer evidence research with Gemini, deterministic consensus labeling, and direct `/internal/agent/v1` publishing |
 | **[`scoutelle/.github`](https://github.com/scoutelle/.github)** | Public | Markdown | Organization profile and platform architecture documentation |
 
